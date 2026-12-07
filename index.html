@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Notícias, histórias, guias e curiosidades do universo dos heróis.">
+  <title>HeroVerse — O universo dos heróis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#inicio" aria-label="HeroVerse, início"><span class="brand-mark">H</span><span>HERO<span class="brand-accent">VERSE</span></span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <a class="nav-link active" href="#inicio">Início</a>
+        <a class="nav-link" href="#publicacoes">Publicações</a>
+        <a class="nav-link" href="#sobre">Sobre</a>
+        <button class="button button-small" type="button" id="openEditorTop">＋ Publicar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero-section" id="inicio" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> SEU GUIA PELO UNIVERSO HEROICO</p>
+        <h1 id="heroTitle">GRANDES HERÓIS.<br><span>HISTÓRIAS MAIORES.</span></h1>
+        <p class="hero-description">Notícias, guias e curiosidades para quem vive cada aventura como se estivesse na primeira fila.</p>
+        <a class="button" href="#publicacoes">Explorar publicações <span aria-hidden="true">↗</span></a>
+        <div class="hero-meta"><span class="live-dot"></span> HISTÓRIAS NOVAS, TODO MÊS <span class="meta-divider">/</span> FEITO POR FÃS</div>
+      </div>
+      <div class="hero-art" aria-label="Ilustração abstrata de um herói em uma cidade à noite" role="img">
+        <div class="city-glow"></div><div class="sun-disc"></div><div class="hero-shadow"><span class="cape"></span><span class="hero-head"></span><span class="hero-body"></span><span class="hero-arm hero-arm-left"></span><span class="hero-arm hero-arm-right"></span></div>
+        <span class="art-label">EDIÇÃO<br><b>01</b></span><span class="art-caption">A próxima aventura<br>começa aqui.</span>
+      </div>
+      <div class="hero-index"><span>01</span><span class="index-line"></span><span>03</span></div>
+    </section>
+
+    <section class="ticker" aria-label="Temas do blog"><div class="ticker-track"><span>NOTÍCIAS</span><i>✳</i><span>GUIAS</span><i>✳</i><span>UNIVERSO MARVEL</span><i>✳</i><span>CURIOSIDADES</span><i>✳</i><span>NOTÍCIAS</span><i>✳</i><span>GUIAS</span><i>✳</i><span>UNIVERSO MARVEL</span><i>✳</i><span>CURIOSIDADES</span><i>✳</i></div></section>
+
+    <section class="posts-section section-wrap" id="publicacoes" aria-labelledby="postsTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> DO BLOG PARA O MULTIVERSO</p><h2 id="postsTitle">ÚLTIMAS <span>PUBLICAÇÕES</span></h2></div>
+        <button class="text-button" type="button" id="openEditor">Escreva uma história <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="filter-row">
+        <div class="filters" role="group" aria-label="Filtrar publicações">
+          <button class="filter-chip selected" type="button" data-filter="Todos">Todos <span id="allCount">0</span></button>
+          <button class="filter-chip" type="button" data-filter="Notícias">Notícias</button>
+          <button class="filter-chip" type="button" data-filter="Guias">Guias</button>
+          <button class="filter-chip" type="button" data-filter="Curiosidades">Curiosidades</button>
+          <button class="filter-chip" type="button" data-filter="Dicas">Dicas</button>
+        </div>
+        <label class="search-box"><span class="sr-only">Buscar publicações</span><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Buscar no blog..."></label>
+      </div>
+      <div class="posts-grid" id="postsGrid" aria-live="polite"></div>
+      <p class="empty-state" id="emptyState" hidden>Nenhuma publicação encontrada. Tente outra busca ou escreva a primeira!</p>
+    </section>
+
+    <section class="quote-band" id="sobre"><div class="quote-mark">“</div><div><p>Com grandes histórias vêm grandes conversas.</p><span>UM ESPAÇO FEITO PARA QUEM AMA O UNIVERSO DOS HERÓIS.</span></div><a href="#publicacoes" aria-label="Ver publicações">↗</a></section>
+
+    <section class="newsletter section-wrap"><div><p class="eyebrow"><span class="eyebrow-line"></span> ENTRE PARA A EQUIPE</p><h2>SUA PRÓXIMA LEITURA<br><span>ESTÁ A UM CLIQUE.</span></h2></div><button class="button" type="button" id="newsletterButton">Ver novidades <span aria-hidden="true">↓</span></button></section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#inicio"><span class="brand-mark">H</span><span>HERO<span class="brand-accent">VERSE</span></span></a><p>Um blog de fãs, para fãs. © <span id="year"></span> HeroVerse.</p><a href="#inicio">Voltar ao topo ↑</a></footer>
+
+  <dialog class="article-dialog" id="articleDialog" aria-labelledby="articleTitle"><button class="dialog-close" type="button" aria-label="Fechar artigo" data-close>×</button><div class="article-dialog-content" id="articleContent"></div></dialog>
+
+  <dialog class="editor-dialog" id="editorDialog" aria-labelledby="editorTitle">
+    <div class="editor-header"><div><p class="eyebrow"><span class="eyebrow-line"></span> SUA PRÓXIMA HISTÓRIA</p><h2 id="editorTitle">CRIAR <span>PUBLICAÇÃO</span></h2></div><button class="dialog-close" type="button" aria-label="Fechar formulário" data-close>×</button></div>
+    <p class="editor-intro">Compartilhe uma notícia, guia ou curiosidade com a comunidade.</p>
+    <form id="postForm">
+      <label for="postTitle">Título <span>*</span></label><input id="postTitle" name="title" type="text" maxlength="90" placeholder="Ex.: 5 detalhes que você perdeu..." required>
+      <div class="form-row"><div><label for="postCategory">Categoria <span>*</span></label><select id="postCategory" name="category" required><option value="Notícias">Notícias</option><option value="Guias">Guias</option><option value="Curiosidades">Curiosidades</option><option value="Dicas">Dicas</option></select></div><div><label for="postAuthor">Autor</label><input id="postAuthor" name="author" type="text" maxlength="40" placeholder="Seu nome"></div></div>
+      <label for="postExcerpt">Resumo <span>*</span></label><input id="postExcerpt" name="excerpt" type="text" maxlength="150" placeholder="Uma frase para apresentar sua publicação" required>
+      <label for="postBody">Conteúdo completo <span>*</span></label><textarea id="postBody" name="body" rows="7" placeholder="Escreva sua publicação aqui..." required></textarea>
+      <div class="form-footer"><p>Publicações ficam salvas neste navegador.</p><button class="button" type="submit">Publicar agora <span aria-hidden="true">↗</span></button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const starterPosts = [
+      { id: 'editorial-1', title: 'O que torna um herói inesquecível?', category: 'Curiosidades', author: 'Equipe HeroVerse', date: '12 JUN 2025', excerpt: 'Poderes impressionantes ajudam, mas são as escolhas difíceis que ficam na memória.', body: 'O que faz um herói continuar com a gente depois que os créditos sobem? Nem sempre é o poder mais forte ou a batalha mais grandiosa. Muitas vezes, é a decisão difícil: escolher proteger alguém, assumir um erro ou continuar tentando quando tudo parece perdido.\n\nAs melhores histórias equilibram espetáculo e humanidade. É por isso que nos conectamos com personagens tão diferentes: por trás da máscara, há dúvidas, amizades e consequências.\n\nE para você, qual característica não pode faltar em um grande herói? Conte para a comunidade!' },
+      { id: 'editorial-2', title: 'Por onde começar a explorar o universo Marvel?', category: 'Guias', author: 'Equipe HeroVerse', date: '08 JUN 2025', excerpt: 'Um guia simples para escolher uma porta de entrada para um universo cheio de histórias.', body: 'Com tantos filmes, séries e personagens, começar pode parecer uma missão. A boa notícia: você não precisa decorar tudo para aproveitar.\n\nEscolha um personagem que desperte sua curiosidade e comece por uma história de origem ou por um filme independente. Depois, siga as conexões que mais chamarem sua atenção. Se prefere acompanhar os grandes eventos, procure uma lista de ordem de lançamento e avance no seu ritmo.\n\nDica de fã: não transforme a maratona em obrigação. A melhor ordem é aquela que faz você se divertir.' },
+      { id: 'editorial-3', title: 'Novas aventuras: o que observar nos próximos lançamentos', category: 'Notícias', author: 'Equipe HeroVerse', date: '03 JUN 2025', excerpt: 'Reunimos alguns pontos para acompanhar quando uma nova história chega às telas.', body: 'Cada novo lançamento traz pistas, personagens e possibilidades para o futuro. Para curtir a experiência, vale prestar atenção nas relações entre os protagonistas, nos cenários e nos pequenos detalhes que ajudam a construir o mundo da história.\n\nDepois de assistir, que tal trocar teorias com outros fãs? Aqui no HeroVerse, queremos reunir diferentes perspectivas e conversar sobre cada novidade sem estragar a surpresa de ninguém.\n\nAcompanhe o blog para mais guias, comentários e notícias do universo dos heróis.' }
+    ];
+    const storageKey = 'heroverse-publications-v1';
+    let posts = loadPosts();
+    let activeFilter = 'Todos';
+    const postsGrid = document.getElementById('postsGrid');
+    const emptyState = document.getElementById('emptyState');
+    const articleDialog = document.getElementById('articleDialog');
+    const editorDialog = document.getElementById('editorDialog');
+
+    function loadPosts() {
+      try { const saved = localStorage.getItem(storageKey); return saved ? JSON.parse(saved) : starterPosts; }
+      catch { return starterPosts; }
+    }
+    function savePosts() {
+      try { localStorage.setItem(storageKey, JSON.stringify(posts)); return true; }
+      catch { showToast('Não foi possível salvar. Verifique o espaço disponível no navegador.'); return false; }
+    }
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    }
+    function renderPosts() {
+      const query = document.getElementById('searchInput').value.trim().toLocaleLowerCase('pt-BR');
+      const visible = posts.filter(post => (activeFilter === 'Todos' || post.category === activeFilter) && `${post.title} ${post.excerpt} ${post.category} ${post.author}`.toLocaleLowerCase('pt-BR').includes(query));
+      document.getElementById('allCount').textContent = posts.length;
+      postsGrid.innerHTML = visible.map((post, index) => `<article class="post-card" style="--card-delay:${index * 60}ms"><button class="card-open" type="button" data-post-id="${escapeHTML(post.id)}" aria-label="Ler: ${escapeHTML(post.title)}"><div class="card-art art-${(index % 3) + 1}"><span class="card-art-number">0${String(index + 1).padStart(2, '0')}</span><span class="card-art-icon" aria-hidden="true">${post.category === 'Notícias' ? '✦' : post.category === 'Guias' ? '⌁' : post.category === 'Dicas' ? '↗' : '✳'}</span><span class="card-art-word">HERO<br>VERSE</span></div><div class="card-body"><div class="card-meta"><span class="category-label">${escapeHTML(post.category)}</span><span>${escapeHTML(post.date || '')}</span></div><h3>${escapeHTML(post.title)}</h3><p>${escapeHTML(post.excerpt)}</p><span class="read-more">LER HISTÓRIA <b aria-hidden="true">↗</b></span></div></button></article>`).join('');
+      emptyState.hidden = visible.length !== 0;
+      postsGrid.hidden = visible.length === 0;
+    }
+    function showArticle(id) {
+      const post = posts.find(item => item.id === id);
+      if (!post) return;
+      document.getElementById('articleContent').innerHTML = `<span class="category-label">${escapeHTML(post.category)}</span><p class="article-date">${escapeHTML(post.date || '')} · POR ${escapeHTML(post.author || 'Equipe HeroVerse')}</p><h2 id="articleTitle">${escapeHTML(post.title)}</h2><p class="article-lead">${escapeHTML(post.excerpt)}</p><div class="article-body">${escapeHTML(post.body).split(/\n\s*\n/).map(paragraph => `<p>${paragraph.replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
+      articleDialog.showModal();
+    }
+    function showToast(message) {
+      const toast = document.getElementById('toast'); toast.textContent = message; toast.classList.add('visible');
+      window.clearTimeout(showToast.timer); showToast.timer = window.setTimeout(() => toast.classList.remove('visible'), 3200);
+    }
+    document.querySelectorAll('.filter-chip').forEach(button => button.addEventListener('click', () => {
+      activeFilter = button.dataset.filter;
+      document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.toggle('selected', chip === button));
+      renderPosts();
+    }));
+    document.getElementById('searchInput').addEventListener('input', renderPosts);
+    postsGrid.addEventListener('click', event => { const button = event.target.closest('[data-post-id]'); if (button) showArticle(button.dataset.postId); });
+    function openEditor() { editorDialog.showModal(); }
+    document.getElementById('openEditor').addEventListener('click', openEditor);
+    document.getElementById('openEditorTop').addEventListener('click', openEditor);
+    document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+    [articleDialog, editorDialog].forEach(dialog => dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); }));
+    document.getElementById('postForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const now = new Date();
+      posts.unshift({ id: `post-${Date.now()}`, title: form.get('title').trim(), category: form.get('category'), author: form.get('author').trim() || 'Leitor HeroVerse', date: now.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }).replace('.', '').toUpperCase(), excerpt: form.get('excerpt').trim(), body: form.get('body').trim() });
+      if (!savePosts()) { posts.shift(); return; }
+      event.currentTarget.reset(); activeFilter = 'Todos'; document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.toggle('selected', chip.dataset.filter === 'Todos'));
+      renderPosts(); editorDialog.close(); document.getElementById('publicacoes').scrollIntoView({ behavior: 'smooth' }); showToast('Publicação cadastrada com sucesso!');
+    });
+    const menuToggle = document.getElementById('menuToggle');
+    menuToggle.addEventListener('click', () => { const open = menuToggle.getAttribute('aria-expanded') !== 'true'; menuToggle.setAttribute('aria-expanded', String(open)); document.getElementById('mainNav').classList.toggle('nav-open', open); });
+    document.querySelectorAll('.main-nav a').forEach(link => link.addEventListener('click', () => { menuToggle.setAttribute('aria-expanded', 'false'); document.getElementById('mainNav').classList.remove('nav-open'); }));
+    document.getElementById('newsletterButton').addEventListener('click', () => { document.getElementById('publicacoes').scrollIntoView({ behavior: 'smooth' }); showToast('Confira as novidades mais recentes!'); });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderPosts();
+  </script>
+</body>
+</html>
